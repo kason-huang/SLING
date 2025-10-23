@@ -50,6 +50,8 @@ def construct_envs(
     :return: VectorEnv object created according to specification.
     """
 
+
+
     num_environments = config.NUM_ENVIRONMENTS
     configs = []
     env_classes = [env_class for _ in range(num_environments)]

@@ -2,7 +2,18 @@
 source ./sbatch_scripts/training_function.sh
 
 ## Slurm
-REPO_PATH=/path/to/code/embodied_ssl
+#REPO_PATH=/path/to/code/embodied_ssl
+REPO_PATH=/root/workspace/lab/SLING/embodied_ssl
+
+# 环境变量设置
+export DISPLAY=
+export MPLBACKEND=Agg
+export CUDA_VISIBLE_DEVICES=0
+export OMP_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export SLURM_JOB_ID=12345
+export HABITAT_ENV_MP_START_METHOD=spawn
+export PYTHONPATH=/root/workspace/lab/SLING/src:$PYTHONPATH
 BASE_TASK_CONFIG_PATH="${REPO_PATH}/configs/tasks/dino_imagenav_gibson.yaml"
 EXP_CONFIG_PATH="${REPO_PATH}/ssl_baselines/config/imagenav/dino_ddppo_imagenav_gibson.yaml"
 ENVIRONMENT="gibson"
@@ -35,7 +46,11 @@ EXTRA_CMDS="RL.DDPPO.pretrained_encoder True \
 METHOD="ovrl_sling"
 CHKP_NAME="best_ovrl_ckpt.pth"
 
-for VAL_SPLIT in "gibson_curved_nrns" "gibson_straight_nrns" "matterport_straight_nrns" "matterport_curved_nrns"
+export DISPLAY=
+export MPLBACKEND=Agg
+
+#for VAL_SPLIT in "gibson_curved_nrns" "gibson_straight_nrns" "matterport_straight_nrns" "matterport_curved_nrns"
+for VAL_SPLIT in "gibson_curved_nrns" "gibson_straight_nrns"
 do
     for DIFFICULTY in "easy" "medium" "hard"
     do

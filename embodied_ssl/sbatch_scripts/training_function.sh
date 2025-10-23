@@ -17,6 +17,7 @@ run_training() {
         EVAL_CKPT_PATH_DIR="${CHKP_DIR}/${CHKP_NAME}"
     fi
 
+    
     # Write commands to file
     CMD_COMMON_OPTS="--exp-config $EXP_CONFIG_PATH \
         BASE_TASK_CONFIG_PATH $BASE_TASK_CONFIG_PATH \
@@ -41,8 +42,10 @@ run_training() {
         TASK_CONFIG.DATASET.DATA_PATH ${REPO_PATH}/data/datasets/pointnav/${ENVIRONMENT}/v1/${VAL_SPLIT}/${VAL_SPLIT}.json.gz \
         TASK_CONFIG.TASK.TOP_DOWN_MAP.MAP_RESOLUTION 1024 \
         WANDB_NAME ${EXP_NAME}_${VAL_SPLIT}_${DIFFICULTY} \
-        WANDB_MODE online \
+        WANDB_MODE disabled \
         EVAL.USE_CKPT_CONFIG True"
+    
+    echo ${CMD_EVAL_OPTS}
 
     python -u -m run \
         --run-type eval ${CMD_EVAL_OPTS}

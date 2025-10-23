@@ -88,6 +88,8 @@ class NavRLEnv(habitat.RLEnv):
 
         self._previous_measure = None
         self._previous_action = None
+        print(self._core_env_config)
+        print(dataset)
         super().__init__(self._core_env_config, dataset)
 
     def reset(self):

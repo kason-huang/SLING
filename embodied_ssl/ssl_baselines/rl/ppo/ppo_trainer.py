@@ -278,6 +278,8 @@ class SSLPPOTrainer(BaseRLTrainer):
         if config is None:
             config = self.config
 
+        import pdb
+        pdb.set_trace()
         self.envs = construct_envs(
             config,
             get_env_class(config.ENV_NAME),

@@ -138,7 +138,6 @@ class AngleToGoal(Measure):
         current_angle = self._sim.get_agent_state().rotation
 
         current_angle_quat = quaternion_from_coeff(current_angle)
-        import pdb; pdb.set_trace()
 
         if self._previous_angle is None or not np.allclose(
             self._previous_angle, current_angle, atol=1e-4

@@ -2,7 +2,7 @@
 source ./sbatch_scripts/training_function.sh
 
 ## Slurm
-REPO_PATH=~/sling/code/embodied_ssl
+REPO_PATH=/root/workspace/lab/SLING/embodied_ssl
 BASE_TASK_CONFIG_PATH="${REPO_PATH}/configs/tasks/dino_imagenav_gibson.yaml"
 EXP_CONFIG_PATH="${REPO_PATH}/ssl_baselines/config/imagenav/dino_ddppo_imagenav_gibson.yaml"
 ENVIRONMENT="gibson"
@@ -33,9 +33,10 @@ EXTRA_CMDS="RL.DDPPO.pretrained_encoder False \
             RL.DDPPO.train_goal_encoder True \
             ${CONFIGS}"
 METHOD="ddppo_sling"
-CHKP_NAME="ddppo_best_run_1.pth"
+CHKP_NAME="ddppo_best_run.pth"
 
-for VAL_SPLIT in "gibson_curved_nrns" "matterport_straight_nrns"  "gibson_straight_nrns" "matterport_curved_nrns"
+#for VAL_SPLIT in "gibson_curved_nrns" "matterport_straight_nrns"  "gibson_straight_nrns" "matterport_curved_nrns"
+for VAL_SPLIT in "gibson_curved_nrns" "gibson_straight_nrns"
 do
     for DIFFICULTY in "hard" "medium" "easy"
     do

@@ -176,6 +176,9 @@ class VectorEnv:
         ).format(self._valid_start_methods, multiprocessing_start_method)
         self._auto_reset_done = auto_reset_done
         self._mp_ctx = mp.get_context(multiprocessing_start_method)
+        import pdb
+        pdb.set_trace()
+
         self._workers = []
         (
             self._connection_read_fns,
@@ -307,6 +310,8 @@ class VectorEnv:
                 for _ in range(self._num_envs)
             ]
         )
+        import ipdb
+        ipdb.set_trace()
         self._workers = []
         for worker_conn, parent_conn, env_args in zip(
             worker_connections, parent_connections, env_fn_args
